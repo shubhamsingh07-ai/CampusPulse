@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # CampusPulse — PVG College of Science and Commerce
 
 College Presenty, Timetable & Academic Portal
