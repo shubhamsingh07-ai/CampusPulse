@@ -31,20 +31,6 @@ REST endpoints:
 - `GET /api/students` — live student table query
 - `GET /api/export/db-json` — download full JSON backup of the SQLite database
 
-## Demo Login Credentials (Each Role Locked to Its Own Account)
-| Role | ID / Email / Roll No | Password |
-|------|---------------------|----------|
-| **HOD** (Admin) | `hod.comp@vidyatech.edu` | `hod123` |
-| **Class Teacher** | `m.deshmukh@vidyatech.edu` (or `FAC-2014-01`) | `teacher123` |
-| **Subject Teacher** | `a.joshi@vidyatech.edu` (or `FAC-2019-04`) | `teacher123` |
-| **Subject Teacher** | `k.rao@vidyatech.edu` (or `FAC-2020-07`) | `teacher123` |
-| **Student** | `CS-501` (or `CS-502`, `CS-503`, `CS-505`…) | `pass123` |
-| **Parent** | `CS-501` (or parent email / phone `9820011001`) | `parent123` |
-
-## Pending Registrations Ready to Verify
-- **Class Teacher** (`m.deshmukh@vidyatech.edu`) → *Students & Approvals* → **Tanvi Joshi (`CS-509`)**
-- **HOD** (`hod.comp@vidyatech.edu`) → *Faculty & Subjects* → **Prof. Ritu Sharma (`FAC-2026-15`)**
-
 ## Key Features
 - **Strict Login Isolation**: Students, Teachers, and Parents can only access their own account by entering their valid ID/Email & Password (no in-app switching to other teachers' or students' accounts).
 - **HOD-Only Timetable & College Hours Editor**: Edit permanent weekly timings, **add/edit/delete lecture, break, and practical slots**, or create **special timing overrides** (for **today only**, **1 week**, **1 month**, or any custom date range — e.g. `12:30 PM – 6:00 PM` with custom breaks and practicals).
