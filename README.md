@@ -61,8 +61,6 @@ The platform provides dedicated dashboards for HOD/Admin, Teachers, Students and
 | JavaScript | Frontend functionality |
 | Node.js | Backend server |
 | SQLite | Database management |
-| Git | Version control |
-| GitHub | Source code hosting |
 
 The application uses Node.js native HTTP server functionality and SQLite through Node.js's built-in `node:sqlite` module.
 
