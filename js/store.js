@@ -55,7 +55,6 @@
     if (!Array.isArray(d.subjects) || !d.subjects.length) {
       d.subjects = D.SUBJECTS.map((s) => ({ ...s }));
     }
-<<<<<<< HEAD
     // Always migrate old college name & set developer credit
     if (!d.meta) d.meta = {};
     if (!d.meta.collegeName || /vidyatech/i.test(d.meta.collegeName)) {
@@ -76,8 +75,6 @@
         'TY-BSC-CS': 'T3'
       };
     }
-=======
->>>>>>> origin/main
     return d;
   }
 
@@ -231,7 +228,6 @@
   function getSubjects() {
     return D.SUBJECTS.map((s) => getSubject(s.id));
   }
-<<<<<<< HEAD
   function getClasses() {
     if (!Array.isArray(data.classes) || !data.classes.length) {
       data.classes = [
@@ -264,22 +260,12 @@
       ...t,
       isClassTeacher,
       assignedClasses,
-=======
-  function getTeacher(id) {
-    const t = getTeachers().find((x) => x.id === id);
-    if (!t) return null;
-    const isClassTeacher = data.classTeacherId === t.id;
-    return {
-      ...t,
-      isClassTeacher,
->>>>>>> origin/main
       effectiveDesignation: isClassTeacher ? `${t.designation} & Class Teacher` : t.designation
     };
   }
   function getStudents() {
     return data.students || D.STUDENTS;
   }
-<<<<<<< HEAD
   function getClassTeacher(classId = null) {
     if (classId) {
       const tid = getClassTeachersMap()[classId];
@@ -287,10 +273,6 @@
       return null;
     }
     return getTeacher(getClassTeachersMap()['SY-BSC-CS'] || data.classTeacherId) || getTeacher('T1');
-=======
-  function getClassTeacher() {
-    return getTeacher(data.classTeacherId) || getTeacher('T1');
->>>>>>> origin/main
   }
   function getStudent(id) {
     return getStudents().find((s) => s.id === id);
@@ -518,7 +500,6 @@
   }
 
   // HOD Management Actions
-<<<<<<< HEAD
   function assignClassTeacher(teacherId, classId = 'SY-BSC-CS') {
     const t = getTeachers().find((x) => x.id === teacherId);
     if (!t) return false;
@@ -529,19 +510,12 @@
     if (classId === 'SY-BSC-CS' || !data.classTeacherId) {
       data.classTeacherId = teacherId;
     }
-=======
-  function assignClassTeacher(teacherId) {
-    const t = getTeachers().find((x) => x.id === teacherId);
-    if (!t) return false;
-    data.classTeacherId = teacherId;
->>>>>>> origin/main
     t.status = 'Active';
     saveData();
     notify();
     return true;
   }
 
-<<<<<<< HEAD
   function addClass({ name, shortName, program, academicYear, classTeacherId }) {
     const cleanName = String(name || '').trim();
     if (!cleanName) return { ok: false, error: 'Class name is required.' };
@@ -575,8 +549,6 @@
     return true;
   }
 
-=======
->>>>>>> origin/main
   function reassignSubjectTeacher(subjectId, teacherId) {
     if (!data.subjectAssignments) data.subjectAssignments = {};
     data.subjectAssignments[subjectId] = teacherId;
@@ -614,12 +586,8 @@
   }
 
   function toggleTeacherStatus(teacherId) {
-<<<<<<< HEAD
     const assigned = getTeacherAssignedClasses(teacherId);
     if (teacherId === data.classTeacherId || assigned.length > 0) return false; // cannot deactivate any active Class Teacher
-=======
-    if (teacherId === data.classTeacherId) return false; // cannot deactivate current Class Teacher
->>>>>>> origin/main
     const t = data.teachers.find((x) => x.id === teacherId);
     if (!t) return false;
     t.status = t.status === 'Active' ? 'Inactive' : 'Active';
@@ -1237,12 +1205,9 @@
     getDbStatus,
     getTeachers,
     getStudents,
-<<<<<<< HEAD
     getClasses,
     getClassTeachersMap,
     getTeacherAssignedClasses,
-=======
->>>>>>> origin/main
     getSubjects,
     getSubject,
     getTeacher,
@@ -1263,11 +1228,8 @@
     saveTimetableOverride,
     deleteTimetableOverride,
     assignClassTeacher,
-<<<<<<< HEAD
     addClass,
     deleteClass,
-=======
->>>>>>> origin/main
     reassignSubjectTeacher,
     addTeacher,
     toggleTeacherStatus,

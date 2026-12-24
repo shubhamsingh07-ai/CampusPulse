@@ -16,11 +16,8 @@
     const teachers = window.STORE.getTeachers();
     const activeTeachers = teachers.filter((t) => t.status !== 'Inactive');
     const classTeacher = window.STORE.getClassTeacher();
-<<<<<<< HEAD
     const classes = window.STORE.getClasses();
     const ctMap = window.STORE.getClassTeachersMap();
-=======
->>>>>>> origin/main
     const overview = window.STORE.getClassOverview();
     const threshold = state.meta.threshold;
     const trend = window.STORE.getWeeklyTrend(null);
@@ -36,13 +33,9 @@
 
     const facultyRows = teachers.map((t) => {
       const wl = window.STORE.getTeacherWorkload(t.id);
-<<<<<<< HEAD
       const assignedCls = window.STORE.getTeacherAssignedClasses(t.id);
       const isCT = assignedCls.length > 0;
       const ctBadges = assignedCls.map((c) => `<span class="class-teacher-crown">${icon('crown', 'icon-sm')} ${S.esc(c.shortName)}</span>`).join(' ');
-=======
-      const isCT = t.id === state.classTeacherId;
->>>>>>> origin/main
       const subBadges = wl.assignedSubjects.length
         ? wl.assignedSubjects.map((s) => `<span class="badge badge-neutral">${S.esc(s.short)}</span>`).join(' ')
         : `<span class="text-xs text-muted">Unassigned</span>`;
@@ -52,11 +45,7 @@
             <div class="row" style="gap:10px;">
               <div class="avatar avatar-sm" style="background:${t.color};">${S.esc(t.initials)}</div>
               <div>
-<<<<<<< HEAD
                 <div class="font-semibold">${S.esc(t.name)} ${isCT ? ctBadges : ''}</div>
-=======
-                <div class="font-semibold">${S.esc(t.name)} ${isCT ? `<span class="class-teacher-crown">${icon('crown', 'icon-sm')} Class Teacher</span>` : ''}</div>
->>>>>>> origin/main
                 <div class="text-xs text-muted">${S.esc(t.designation)}</div>
               </div>
             </div>
@@ -135,7 +124,6 @@
         </div>
 
         <div class="card" style="border-color:var(--accent-border);background:linear-gradient(125deg, var(--bg-surface), var(--accent-soft));">
-<<<<<<< HEAD
           <div class="card-header" style="flex-wrap:wrap;margin-bottom:12px;">
             <div>
               <div class="row" style="gap:8px;">
@@ -172,30 +160,6 @@
                 </div>
               `;
             }).join('')}
-=======
-          <div class="row-between" style="flex-wrap:wrap;gap:16px;">
-            <div>
-              <div class="row" style="gap:8px;">
-                <span class="class-teacher-crown">${icon('crown', 'icon-sm')} Assigned Class Teacher</span>
-                <span class="text-xs text-muted font-semibold">${S.esc(state.meta.semester)}</span>
-              </div>
-              <h3 class="mt-2">${S.esc(classTeacher.name)}</h3>
-              <p class="text-sm text-secondary mt-1">
-                Can view all <strong>${studentsCount} students</strong>, complete <strong>all-subject progress reports</strong>, full attendance register matrix, defaulter alerts, and approve leave applications.
-              </p>
-            </div>
-            <div class="row-wrap">
-              <div class="field">
-                <label for="hod-ct-select">Assign New Class Teacher</label>
-                <div class="row">
-                  <select id="hod-ct-select" class="select" data-action="hod-assign-ct">
-                    ${activeTeachers.map((t) => `<option value="${t.id}" ${t.id === state.classTeacherId ? 'selected' : ''}>${S.esc(t.name)}</option>`).join('')}
-                  </select>
-                  <button class="btn btn-sm btn-soft" data-action="preview-as-teacher" data-teacher="${classTeacher.id}">Preview</button>
-                </div>
-              </div>
-            </div>
->>>>>>> origin/main
           </div>
         </div>
 
@@ -268,12 +232,8 @@
 
     const teacherCards = teachers.map((t) => {
       const wl = window.STORE.getTeacherWorkload(t.id);
-<<<<<<< HEAD
       const assignedCls = window.STORE.getTeacherAssignedClasses(t.id);
       const isCT = assignedCls.length > 0;
-=======
-      const isCT = t.id === state.classTeacherId;
->>>>>>> origin/main
       return `
         <div class="card" style="padding:16px;border-left:4px solid ${t.color};">
           <div class="row-between" style="align-items:flex-start;">
@@ -288,11 +248,7 @@
           </div>
 
           <div class="mt-2 row-wrap" style="gap:6px;">
-<<<<<<< HEAD
             ${assignedCls.map((c) => `<span class="class-teacher-crown">${icon('crown', 'icon-sm')} CT: ${S.esc(c.shortName)}</span>`).join('')}
-=======
-            ${isCT ? `<span class="class-teacher-crown">${icon('crown', 'icon-sm')} Class Teacher</span>` : ''}
->>>>>>> origin/main
             <span class="badge badge-neutral">${wl.weeklySlots} lec/wk</span>
             <span class="badge badge-info">${wl.assignedSubjects.length} subject(s)</span>
           </div>
@@ -303,11 +259,7 @@
           </div>
 
           <div class="row-wrap mt-3" style="padding-top:10px;border-top:1px solid var(--border);">
-<<<<<<< HEAD
             ${t.status !== 'Inactive' ? `<button class="btn btn-sm btn-soft" data-action="hod-make-ct" data-teacher="${t.id}">${icon('crown', 'icon-sm')} Assign Class Teacher</button>` : ''}
-=======
-            ${!isCT && t.status !== 'Inactive' ? `<button class="btn btn-sm btn-soft" data-action="hod-make-ct" data-teacher="${t.id}">${icon('crown', 'icon-sm')} Make Class Teacher</button>` : ''}
->>>>>>> origin/main
             <button class="btn btn-sm" data-action="preview-as-teacher" data-teacher="${t.id}">${icon('eye', 'icon-sm')} View Portal</button>
             ${!isCT ? `<button class="btn btn-sm ${t.status === 'Inactive' ? 'btn-success' : 'btn-danger'}" data-action="hod-toggle-teacher" data-teacher="${t.id}">${t.status === 'Inactive' ? 'Activate' : 'Deactivate'}</button>` : ''}
           </div>

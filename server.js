@@ -1,24 +1,16 @@
-<<<<<<< HEAD
 /* Zero-dependency HTTP Server + Real SQLite Database API + Python OCR Bridge
    CampusPulse — PVG College of Science and Commerce
-=======
-/* Zero-dependency HTTP Server + Real SQLite Database API for CampusPulse
->>>>>>> origin/main
    Start with: node server.js  (http://127.0.0.1:4173)
    Database file: data/campuspulse.db (created automatically) */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-<<<<<<< HEAD
 const os = require('os');
 const { spawn } = require('child_process');
-=======
->>>>>>> origin/main
 const dbLayer = require('./db');
 
 const PORT = Number(process.env.PORT) || 4173;
 const ROOT = __dirname;
-<<<<<<< HEAD
 const UPLOAD_DIR = path.join(ROOT, 'data', 'uploads');
 const SAMPLES_DIR = path.join(ROOT, 'data', 'samples');
 const OCR_SCRIPT = path.join(ROOT, 'ocr_service', 'ocr_processor.py');
@@ -27,8 +19,6 @@ const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB hard limit
 
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 if (!fs.existsSync(SAMPLES_DIR)) fs.mkdirSync(SAMPLES_DIR, { recursive: true });
-=======
->>>>>>> origin/main
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -38,12 +28,9 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-<<<<<<< HEAD
   '.jpeg': 'image/jpeg',
   '.pdf': 'application/pdf',
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-=======
->>>>>>> origin/main
   '.ico': 'image/x-icon'
 };
 
@@ -52,7 +39,6 @@ function sendJson(res, status, obj, extraHeaders = {}) {
   res.end(JSON.stringify(obj));
 }
 
-<<<<<<< HEAD
 function readBody(req, maxBytes = 15 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -66,12 +52,6 @@ function readBody(req, maxBytes = 15 * 1024 * 1024) {
       }
       chunks.push(c);
     });
-=======
-function readBody(req) {
-  return new Promise((resolve, reject) => {
-    const chunks = [];
-    req.on('data', (c) => chunks.push(c));
->>>>>>> origin/main
     req.on('end', () => {
       try {
         const raw = Buffer.concat(chunks).toString('utf8');
@@ -82,7 +62,6 @@ function readBody(req) {
   });
 }
 
-<<<<<<< HEAD
 function runPython(scriptPath, args, timeoutMs = 60000) {
   return new Promise((resolve, reject) => {
     const proc = spawn('python', [scriptPath, ...args], {
@@ -151,13 +130,6 @@ http.createServer(async (req, res) => {
 
   try {
     // --- Existing SQLite Database REST API ---
-=======
-http.createServer(async (req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-
-  // --- SQLite Database REST API ---
-  try {
->>>>>>> origin/main
     if (urlPath === '/api/health' && req.method === 'GET') {
       return sendJson(res, 200, {
         ok: true,
@@ -190,7 +162,6 @@ http.createServer(async (req, res) => {
       dbLayer.resetDb();
       return sendJson(res, 200, { ok: true });
     }
-<<<<<<< HEAD
 
     // --- Smart Attendance & OCR REST APIs ---
     if (urlPath === '/api/smart-attendance/meta' && req.method === 'GET') {
@@ -464,8 +435,6 @@ http.createServer(async (req, res) => {
       if (!targetId) return sendJson(res, 400, { ok: false, error: 'Missing studentId.' });
       return sendJson(res, 200, { ok: true, absentDates: dbLayer.getStudentAbsentDates(targetId) });
     }
-=======
->>>>>>> origin/main
   } catch (err) {
     console.error('API Error:', err);
     return sendJson(res, 500, { ok: false, error: err.message });

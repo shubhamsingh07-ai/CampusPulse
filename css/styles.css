@@ -541,7 +541,6 @@ a:hover { text-decoration: underline; }
   .verify-grid { grid-template-columns: 1fr; }
 }
 
-<<<<<<< HEAD
 /* ==========================================================================
    Smart Attendance Upload, OCR Verification & Daily Absent Report Styles
    ========================================================================== */
@@ -730,8 +729,6 @@ a:hover { text-decoration: underline; }
   .smart-steps { grid-template-columns: 1fr; }
 }
 
-=======
->>>>>>> origin/main
 .role-entry-body { flex: 1; min-width: 0; }
 .role-entry-title {
   font-family: var(--font-display);
@@ -1931,8 +1928,6 @@ table.data-table tbody tr:hover { background: var(--bg-hover); }
   .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
   .kpi-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
 }
-<<<<<<< HEAD
-=======
 
 
 /* Developer credit and copyright footer */
@@ -1968,4 +1963,3 @@ table.data-table tbody tr:hover { background: var(--bg-hover); }
     font-size: 11px;
   }
 }
->>>>>>> origin/main

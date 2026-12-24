@@ -1,13 +1,9 @@
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/main
 node_modules/
 .env
 .env.*
 !.env.example
 
-<<<<<<< HEAD
 data/*.db
 data/*.db-shm
 data/*.db-wal
@@ -15,11 +11,9 @@ data/uploads/*
 
 __pycache__/
 *.pyc
-=======
 *.log
 .DS_Store
 Thumbs.db
 
 .vscode/
 .idea/
->>>>>>> origin/main
