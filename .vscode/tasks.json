@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start CampusPulse Server (SQLite DB)",
+      "type": "shell",
+      "command": "node server.js",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Check JavaScript Syntax",
+      "type": "shell",
+      "command": "node --check server.js && node --check js/app.js && node --check js/store.js && node --check js/data.js",
+      "problemMatcher": []
+    }
+  ]
+}

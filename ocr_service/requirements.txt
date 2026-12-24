@@ -1,0 +1,25 @@
+# CampusPulse Smart Attendance OCR Service — Python Dependencies
+# Core dependencies (already installed on Python 3.13 — work offline immediately)
+numpy>=1.26.0
+pillow>=10.0.0
+scipy>=1.11.0
+
+# Recommended Full OCR Stack (install for scanned & handwritten photos)
+# NOTE: PaddlePaddle wheels are officially recommended on Python 3.10–3.12.
+# On Python 3.13+, EasyOCR or RapidOCR or Tesseract may install more smoothly.
+#
+# Option A — PaddleOCR + OpenCV (Recommended primary engine)
+# paddlepaddle>=2.6.0
+# paddleocr>=2.7.0
+# opencv-python-headless>=4.8.0
+#
+# Option B — EasyOCR / Tesseract alternatives
+# easyocr>=1.7.1
+# pytesseract>=0.3.10
+#
+# Option C — Enhanced PDF & Office support (optional; built-in stdlib parsers work without these)
+# pypdf>=4.0.0
+# PyMuPDF>=1.24.0
+# rapidfuzz>=3.6.0
+# openpyxl>=3.1.2
+# reportlab>=4.1.0

@@ -1,0 +1,14 @@
+{
+  "folders": [
+    {
+      "name": "CampusPulse (College Presenty)",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.autoSave": "afterDelay",
+    "editor.tabSize": 2,
+    "editor.formatOnSave": false,
+    "liveServer.settings.port": 4173
+  }
+}
