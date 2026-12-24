@@ -940,12 +940,6 @@
             ${renderAuthRightPanel()}
           </div>
         </div>
-        <footer class="site-credit-footer">
-          <div><strong>Developed by Shubham Narendrabahadur Singh</strong></div>
-          <div>CampusPulse · PVG College of Science and Commerce</div>
-          <div>© 2026 Shubham Narendrabahadur Singh. All Rights Reserved.</div>
-          <div class="site-credit-note">Unauthorized copying, reproduction, modification, distribution, or commercial use without prior permission is prohibited.</div>
-        </footer>
       </div>
     `;
   }
