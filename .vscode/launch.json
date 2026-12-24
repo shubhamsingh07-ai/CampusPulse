@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Start CampusPulse Server + DB",
+      "program": "${workspaceFolder}/server.js",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Open CampusPulse in Chrome",
+      "url": "http://127.0.0.1:4173",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}
