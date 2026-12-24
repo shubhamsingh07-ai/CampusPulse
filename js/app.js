@@ -60,6 +60,7 @@
     reportTab: null,
     marksSubject: D.SUBJECTS[0].id,
     studentSearch: '',
+<<<<<<< HEAD
     rollcall: buildDefaultRollcall(),
     smart: {
       tab: 'upload',
@@ -297,6 +298,11 @@
     }
   }
 
+=======
+    rollcall: buildDefaultRollcall()
+  };
+
+>>>>>>> origin/main
   function toast(msg, type = 'success') {
     const el = document.createElement('div');
     el.className = `toast ${type}`;
@@ -341,7 +347,10 @@
       const pendingTeachers = (state.pendingTeachers || []).filter((t) => t.status === 'Pending').length;
       return [
         { id: 'dashboard', label: 'HOD Dashboard', icon: 'building' },
+<<<<<<< HEAD
         { id: 'daily-reports', label: 'Daily Attendance Reports', icon: 'file-check' },
+=======
+>>>>>>> origin/main
         { id: 'faculty', label: 'Faculty & Subjects', icon: 'users', badge: pendingTeachers || null },
         { id: 'timetable', label: 'Timetable Editor', icon: 'sliders' },
         { id: 'classes', label: 'Class Reports & DB', icon: 'award' },
@@ -363,7 +372,10 @@
       const ctBadge = isCT ? (pendingLeaves + pendingStudents) : 0;
       return [
         { id: 'dashboard', label: 'Dashboard', icon: 'home' },
+<<<<<<< HEAD
         { id: 'smart', label: 'Smart Attendance', icon: 'sparkles' },
+=======
+>>>>>>> origin/main
         { id: 'mark', label: 'Mark Presenty', icon: 'check-square' },
         { id: 'timetable', label: 'My Timetable', icon: 'calendar' },
         { id: 'students', label: isCT ? 'Students & Approvals' : 'Class Directory', icon: 'users', badge: ctBadge || null },
@@ -382,7 +394,10 @@
     const map = {
       hod: {
         dashboard: ['HOD Dashboard', 'Control all subject teachers, assign Class Teacher & oversee department'],
+<<<<<<< HEAD
         'daily-reports': ['Daily Attendance Reports', 'PVG College daily absent lists, history, PDF/Excel export & audit trail'],
+=======
+>>>>>>> origin/main
         faculty: ['Faculty & Subject Control', 'Add teachers, verify applications & reassign subjects'],
         timetable: ['Timetable & College Hours Editor', 'HOD-only control for shifts, breaks, lectures & practicals'],
         classes: ['Class Progress, DB & IDs', 'All-subject master report, SQLite database & student passwords'],
@@ -396,7 +411,10 @@
       },
       teacher: {
         dashboard: ['Faculty Dashboard', 'Class overview, schedule & defaulter alerts'],
+<<<<<<< HEAD
         smart: ['Smart Attendance Upload', 'Upload JPG/PNG/PDF sheet → OCR verify → Daily Absent Report'],
+=======
+>>>>>>> origin/main
         mark: ['Mark Presenty', 'Live roll call — syncs instantly to Students & Parents'],
         timetable: ['Teaching Timetable', 'Assigned lectures & Division A schedule'],
         students: ['Students & Leave Queue', 'Directory, parent contacts & approvals'],
@@ -929,9 +947,15 @@
               </div>
             </div>
           </div>
+<<<<<<< HEAD
           <div class="login-hero-footer" style="flex-wrap:wrap;gap:8px;">
             <span>${S.esc(meta.program)} · ${S.esc(meta.semester)}</span>
             <span>Developed by <strong>Shubham Narendrabahadur Singh</strong> · AY ${S.esc(meta.academicYear)}</span>
+=======
+          <div class="login-hero-footer">
+            <span>${S.esc(meta.program)} · ${S.esc(meta.semester)}</span>
+            <span>AY ${S.esc(meta.academicYear)}</span>
+>>>>>>> origin/main
           </div>
         </div>
 
@@ -940,6 +964,15 @@
             ${renderAuthRightPanel()}
           </div>
         </div>
+<<<<<<< HEAD
+=======
+        <footer class="site-credit-footer">
+          <div><strong>Developed by Shubham Narendrabahadur Singh</strong></div>
+          <div>CampusPulse · PVG College of Science and Commerce</div>
+          <div>© 2026 Shubham Narendrabahadur Singh. All Rights Reserved.</div>
+          <div class="site-credit-note">Unauthorized copying, reproduction, modification, distribution, or commercial use without prior permission is prohibited.</div>
+        </footer>
+>>>>>>> origin/main
       </div>
     `;
   }
@@ -980,6 +1013,7 @@
       ui
     };
     let contentHtml = '';
+<<<<<<< HEAD
     if (role === 'hod') {
       contentHtml = ui.page === 'daily-reports'
         ? window.SMART_VIEWS.hodDailyReports(ctx)
@@ -993,6 +1027,12 @@
     } else {
       contentHtml = window.PARENT_VIEWS[ui.page](ctx);
     }
+=======
+    if (role === 'hod') contentHtml = window.HOD_VIEWS[ui.page](ctx);
+    else if (role === 'student') contentHtml = window.STUDENT_VIEWS[ui.page](ctx);
+    else if (role === 'teacher') contentHtml = window.TEACHER_VIEWS[ui.page](ctx);
+    else contentHtml = window.PARENT_VIEWS[ui.page](ctx);
+>>>>>>> origin/main
 
     // STRICT isolation: Students, Teachers & Parents are locked strictly to their own authenticated account!
     let topbarSwitcher = '';
@@ -1106,11 +1146,21 @@
 
           <main class="content-container">
             ${contentHtml}
+<<<<<<< HEAD
             <footer class="no-print" style="margin-top:32px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted);">
               <span>${S.esc(meta.collegeName)} · CampusPulse Portal</span>
               <span>Developed by <strong style="color:var(--text-secondary);">Shubham Narendrabahadur Singh</strong></span>
             </footer>
           </main>
+=======
+          </main>
+          <footer class="site-credit-footer portal-credit-footer">
+            <div><strong>Developed by Shubham Narendrabahadur Singh</strong></div>
+            <div>CampusPulse · PVG College of Science and Commerce</div>
+            <div>© 2026 Shubham Narendrabahadur Singh. All Rights Reserved.</div>
+            <div class="site-credit-note">Unauthorized copying, reproduction, modification, distribution, or commercial use without prior permission is prohibited.</div>
+          </footer>
+>>>>>>> origin/main
         </div>
       </div>
     `;
@@ -1230,6 +1280,7 @@
     setTimeout(() => { document.getElementById('stm-id')?.focus(); }, 30);
   }
 
+<<<<<<< HEAD
   function showAddClassModal() {
     const activeTeachers = window.STORE.getTeachers().filter((t) => t.status !== 'Inactive');
     openModal('Add New Class (FY / SY / TY / Any Program)', `
@@ -1293,6 +1344,8 @@
     `);
   }
 
+=======
+>>>>>>> origin/main
   function showAddTeacherModal() {
     openModal('Add New Subject Teacher', `
       <form id="add-teacher-form" class="stack" style="gap:12px;">
@@ -1854,6 +1907,7 @@
         showResetStudentPwdModal(el.dataset.student);
         break;
       case 'hod-make-ct': {
+<<<<<<< HEAD
         showAssignClassTeacherModal(el.dataset.teacher);
         break;
       }
@@ -1867,6 +1921,11 @@
           } else {
             toast('Cannot remove primary class SY B.Sc. CS.', 'danger');
           }
+=======
+        const t = window.STORE.getTeacher(el.dataset.teacher);
+        if (window.STORE.assignClassTeacher(el.dataset.teacher)) {
+          toast(`Assigned ${t.name} as Class Teacher for Div A!`, 'success');
+>>>>>>> origin/main
         }
         break;
       }
@@ -1900,6 +1959,7 @@
         ui.page = el.dataset.page;
         ui.sidebarOpen = false;
         render();
+<<<<<<< HEAD
         if (ui.page === 'smart') { loadSmartMeta(); loadSmartUploads(); }
         if (ui.page === 'daily-reports') { loadHodDailyReport(); }
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2023,6 +2083,10 @@
       case 'hod-pick-session-report':
         loadHodDailyReport(el.dataset.session);
         break;
+=======
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        break;
+>>>>>>> origin/main
       case 'open-reports-tab':
         ui.page = 'reports';
         ui.reportTab = el.dataset.tab;
@@ -2193,6 +2257,7 @@
   // Change Delegation (selects, date pickers, inline marks, verification checklist, override editor)
   document.addEventListener('change', (e) => {
     const el = e.target;
+<<<<<<< HEAD
     if (el.id === 'smart-file-input' && el.files && el.files[0]) {
       handleSmartFileSelect(el.files[0]);
       return;
@@ -2227,6 +2292,8 @@
       ui.hodReports.selectedSessionId = null;
       return;
     }
+=======
+>>>>>>> origin/main
     if (el.dataset && el.dataset.ovIdx !== undefined && ovDraft) {
       const idx = Number(el.dataset.ovIdx);
       const field = el.dataset.ovField;
@@ -2270,6 +2337,7 @@
         window.STORE.setPrefs({ teacherId: el.value });
         break;
       case 'hod-assign-ct': {
+<<<<<<< HEAD
         const clsId = el.dataset.class || 'SY-BSC-CS';
         const clsObj = window.STORE.getClasses().find((c) => c.id === clsId);
         if (!el.value) {
@@ -2282,6 +2350,11 @@
         const t = window.STORE.getTeacher(el.value);
         if (window.STORE.assignClassTeacher(el.value, clsId)) {
           toast(`Assigned ${t.name} as Class Teacher for ${clsObj ? clsObj.shortName : clsId}!`, 'success');
+=======
+        const t = window.STORE.getTeacher(el.value);
+        if (window.STORE.assignClassTeacher(el.value)) {
+          toast(`Assigned ${t.name} as Class Teacher for Div A!`, 'success');
+>>>>>>> origin/main
         }
         break;
       }
@@ -2329,9 +2402,13 @@
     const action = el.dataset.action;
     if (!action) return;
 
+<<<<<<< HEAD
     if (action === 'smart-correction-reason') {
       ui.smart.correctionReason = el.value;
     } else if (action === 'calc-attend') {
+=======
+    if (action === 'calc-attend') {
+>>>>>>> origin/main
       ui.calcAttend = Number(el.value);
       render();
       const restored = document.querySelector('[data-action="calc-attend"]');
@@ -2480,6 +2557,7 @@
       ui.regSuccess = `Application submitted for ${res.record.name} (${res.record.employeeCode}). HOD will verify your credentials before activating faculty login.`;
       render();
       toast('Teacher registration submitted for HOD verification!', 'success');
+<<<<<<< HEAD
     } else if (form.id === 'add-class-form') {
       e.preventDefault();
       const res = window.STORE.addClass({
@@ -2505,6 +2583,8 @@
         closeModal();
         toast(`Assigned ${t.name} as Class Teacher for ${clsObj ? clsObj.shortName : clsId}!`, 'success');
       }
+=======
+>>>>>>> origin/main
     } else if (form.id === 'hod-college-hours-form') {
       e.preventDefault();
       window.STORE.setCollegeHours({
@@ -2623,6 +2703,7 @@
     }
   });
 
+<<<<<<< HEAD
   // Drag & Drop support for Smart Attendance upload zone
   document.addEventListener('dragover', (e) => {
     const dz = e.target.closest && e.target.closest('#smart-dropzone');
@@ -2644,6 +2725,8 @@
     }
   });
 
+=======
+>>>>>>> origin/main
   // Escape closes modal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modalRoot.classList.contains('open')) closeModal();

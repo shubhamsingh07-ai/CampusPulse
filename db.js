@@ -233,6 +233,7 @@ db.exec(`
     hall TEXT,
     exam_type TEXT
   );
+<<<<<<< HEAD
 
   -- Smart Attendance Upload & Daily Absent Report tables
   CREATE TABLE IF NOT EXISTS classes (
@@ -345,6 +346,8 @@ db.exec(`
   UPDATE attendance_sessions SET division_id = 'DIV-A' WHERE division_id IS NULL OR division_id = '';
   UPDATE attendance_sessions SET academic_year = '2026-27' WHERE academic_year IS NULL OR academic_year = '';
   UPDATE attendance_sessions SET source = 'manual' WHERE source IS NULL OR source = '';
+=======
+>>>>>>> origin/main
 `);
 
 function nowISO() {
@@ -353,10 +356,16 @@ function nowISO() {
 
 function getCounts() {
   const tables = [
+<<<<<<< HEAD
     'students', 'teachers', 'subjects', 'classes', 'divisions',
     'attendance_sessions', 'attendance_records', 'attendance_uploads',
     'attendance_audit_log', 'marks', 'leave_requests', 'notices',
     'remarks', 'pending_students', 'pending_teachers', 'timetable_overrides'
+=======
+    'students', 'teachers', 'subjects', 'attendance_sessions', 'attendance_records',
+    'marks', 'leave_requests', 'notices', 'remarks', 'pending_students',
+    'pending_teachers', 'timetable_overrides'
+>>>>>>> origin/main
   ];
   const counts = {};
   for (const t of tables) {
@@ -379,11 +388,15 @@ function saveState(state) {
     const upsertKv = db.prepare('INSERT OR REPLACE INTO kv_store (key, value, updated_at) VALUES (?, ?, ?)');
     upsertKv.run('meta', JSON.stringify(state.meta || {}), ts);
     upsertKv.run('classTeacherId', String(state.classTeacherId || 'T1'), ts);
+<<<<<<< HEAD
     upsertKv.run('classTeachers', JSON.stringify(state.classTeachers || { 'SY-BSC-CS': state.classTeacherId || 'T1' }), ts);
+=======
+>>>>>>> origin/main
     upsertKv.run('collegeHours', JSON.stringify(state.collegeHours || { start: '09:00', end: '16:00', label: 'Regular Shift' }), ts);
     upsertKv.run('subjectAssignments', JSON.stringify(state.subjectAssignments || {}), ts);
     upsertKv.run('state_initialized', '1', ts);
 
+<<<<<<< HEAD
     // 1b. Classes (FY / SY / TY / any custom class added by HOD)
     if (Array.isArray(state.classes) && state.classes.length) {
       db.exec('DELETE FROM classes;');
@@ -398,6 +411,8 @@ function saveState(state) {
       insDivSave.run('DIV-B', 'SY-BSC-CS', 'B');
     }
 
+=======
+>>>>>>> origin/main
     // 2. HOD
     db.exec('DELETE FROM hod;');
     if (state.hod) {
@@ -433,15 +448,22 @@ function saveState(state) {
     const insTr = db.prepare(`INSERT INTO teachers
       (id,employee_code,name,initials,department,designation,qualification,experience,email,phone,office,color,status,password,is_class_teacher,updated_at)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+<<<<<<< HEAD
     const ctMap = state.classTeachers || { 'SY-BSC-CS': state.classTeacherId || 'T1' };
     const assignedTeacherSet = new Set(Object.values(ctMap));
+=======
+>>>>>>> origin/main
     for (const t of (state.teachers || [])) {
       insTr.run(
         t.id, t.employeeCode || '', t.name, t.initials || '', t.department || 'Computer Engineering',
         t.designation || 'Assistant Professor', t.qualification || '', Number(t.experience) || 0,
         t.email || '', t.phone || '', t.office || '', t.color || '#0F766E', t.status || 'Active',
         (state.teacherPasswords && state.teacherPasswords[t.id]) || 'teacher123',
+<<<<<<< HEAD
         (t.id === state.classTeacherId || assignedTeacherSet.has(t.id)) ? 1 : 0, ts
+=======
+        t.id === state.classTeacherId ? 1 : 0, ts
+>>>>>>> origin/main
       );
     }
 
@@ -488,6 +510,7 @@ function saveState(state) {
       );
     }
 
+<<<<<<< HEAD
     // 9. Attendance Sessions & Records (preserve Smart OCR metadata on existing sessions!)
     const prevMetaMap = {};
     for (const pm of db.prepare('SELECT id, class_id, division_id, academic_year, upload_id, source, verified_by, verified_at FROM attendance_sessions').all()) {
@@ -512,6 +535,17 @@ function saveState(state) {
         sess.verifiedBy || pm.verified_by || null,
         sess.verifiedAt || pm.verified_at || null
       );
+=======
+    // 9. Attendance Sessions & Records
+    db.exec('DELETE FROM attendance_records;');
+    db.exec('DELETE FROM attendance_sessions;');
+    const insSess = db.prepare(`INSERT INTO attendance_sessions
+      (id,session_date,day_name,slot_id,subject_id,teacher_id,session_type,room,saved_at)
+      VALUES (?,?,?,?,?,?,?,?,?)`);
+    const insRec = db.prepare('INSERT INTO attendance_records (session_id,student_id,status,note) VALUES (?,?,?,?)');
+    for (const sess of (state.sessions || [])) {
+      insSess.run(sess.id, sess.date, sess.dayName, sess.slotId, sess.subjectId, sess.teacherId, sess.type || 'Lecture', sess.room || '', sess.savedAt || '');
+>>>>>>> origin/main
       for (const [stuId, status] of Object.entries(sess.records || {})) {
         insRec.run(sess.id, stuId, status, (sess.notes && sess.notes[stuId]) || '');
       }
@@ -589,6 +623,7 @@ function loadState() {
   };
 
   const meta = getKv('meta', {});
+<<<<<<< HEAD
   if (!meta.collegeName || /vidyatech/i.test(meta.collegeName)) {
     meta.collegeName = 'PVG College of Science and Commerce';
   }
@@ -598,6 +633,9 @@ function loadState() {
   const classes = db.prepare('SELECT * FROM classes ORDER BY id ASC').all().map((c) => ({
     id: c.id, name: c.name, shortName: c.short_name, program: c.program, academicYear: c.academic_year
   }));
+=======
+  const classTeacherId = (db.prepare('SELECT value FROM kv_store WHERE key = ?').get('classTeacherId') || {}).value || 'T1';
+>>>>>>> origin/main
   const collegeHours = getKv('collegeHours', { start: '09:00', end: '16:00', label: 'Regular Shift' });
   const subjectAssignments = getKv('subjectAssignments', {});
 
@@ -662,6 +700,7 @@ function loadState() {
     const obj = {
       id: s.id, date: s.session_date, dayName: s.day_name, slotId: s.slot_id,
       subjectId: s.subject_id, teacherId: s.teacher_id, type: s.session_type,
+<<<<<<< HEAD
       room: s.room, records: {}, notes: {}, savedAt: s.saved_at,
       classId: s.class_id || 'SY-BSC-CS',
       divisionId: s.division_id || 'DIV-A',
@@ -670,6 +709,9 @@ function loadState() {
       source: s.source || 'manual',
       verifiedBy: s.verified_by || null,
       verifiedAt: s.verified_at || null
+=======
+      room: s.room, records: {}, notes: {}, savedAt: s.saved_at
+>>>>>>> origin/main
     };
     sessMap[s.id] = obj;
     return obj;
@@ -725,7 +767,11 @@ function loadState() {
   }));
 
   return {
+<<<<<<< HEAD
     meta, hod, teachers, students, classes, classTeachers, subjectAssignments, classTeacherId, collegeHours,
+=======
+    meta, hod, teachers, students, subjectAssignments, classTeacherId, collegeHours,
+>>>>>>> origin/main
     studentPasswords, teacherPasswords, parentPasswords,
     pendingStudents, pendingTeachers,
     timeSlots, timetable, timetableOverrides,
@@ -745,6 +791,7 @@ function resetDb() {
 
 function getAllStudentsDetailed() {
   return db.prepare(`SELECT id, roll_no, name, email, phone, dob, gender, address,
+<<<<<<< HEAD
     parent_name, parent_relation, parent_email, parent_phone, cgpa, fee_status, fee_total, fee_paid, fee_due_date,
     class_id, division_id, academic_year, updated_at
     FROM students ORDER BY roll_no ASC`).all();
@@ -1140,6 +1187,12 @@ function getStudentAbsentDates(studentId) {
   `).all(studentId);
 }
 
+=======
+    parent_name, parent_relation, parent_email, parent_phone, cgpa, fee_status, fee_total, fee_paid, fee_due_date, updated_at
+    FROM students ORDER BY roll_no ASC`).all();
+}
+
+>>>>>>> origin/main
 module.exports = {
   DB_PATH,
   getCounts,
@@ -1147,6 +1200,7 @@ module.exports = {
   saveState,
   loadState,
   resetDb,
+<<<<<<< HEAD
   getAllStudentsDetailed,
   getSmartMeta,
   getStudentsForMatching,
@@ -1160,4 +1214,7 @@ module.exports = {
   getDailyAbsentReport,
   getAuditLog,
   getStudentAbsentDates
+=======
+  getAllStudentsDetailed
+>>>>>>> origin/main
 };

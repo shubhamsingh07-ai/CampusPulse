@@ -1,6 +1,9 @@
 /* ==========================================================================
    Seed Dataset for CampusPulse — PVG College of Science and Commerce
+<<<<<<< HEAD
    Developed by Shubham Narendrabahadur Singh
+=======
+>>>>>>> origin/main
    Deterministic generation so attendance stats are realistic & stable.
    ========================================================================== */
 (function () {
@@ -540,9 +543,14 @@
     return {
       meta: {
         collegeName: 'PVG College of Science and Commerce',
+<<<<<<< HEAD
         developer: 'Shubham Narendrabahadur Singh',
         program: 'B.Sc. Computer Science',
         semester: 'SY B.Sc. CS · Division A',
+=======
+        program: 'B.Tech Computer Engineering',
+        semester: 'Semester V · Division A',
+>>>>>>> origin/main
         academicYear: '2026–27',
         threshold: 75
       },
@@ -550,6 +558,7 @@
       teachers: TEACHERS.map((t) => ({ ...t })),
       students: STUDENTS.map((s) => ({ ...s })),
       subjects: SUBJECTS.map((s) => ({ ...s })),
+<<<<<<< HEAD
       classes: [
         { id: 'FY-BSC-CS', name: 'FY B.Sc. Computer Science', shortName: 'FY B.Sc. CS', program: 'B.Sc. Computer Science', academicYear: '2026-27' },
         { id: 'SY-BSC-CS', name: 'SY B.Sc. Computer Science', shortName: 'SY B.Sc. CS', program: 'B.Sc. Computer Science', academicYear: '2026-27' },
@@ -560,6 +569,8 @@
         'SY-BSC-CS': 'T1',
         'TY-BSC-CS': 'T3'
       },
+=======
+>>>>>>> origin/main
       timeSlots: TIME_SLOTS.map((sl) => ({ ...sl, breakLabel: sl.isBreak ? 'Lunch Break & Campus Recess' : '' })),
       timetable: JSON.parse(JSON.stringify(TIMETABLE)),
       collegeHours: { start: '09:00', end: '16:00', label: 'Regular Morning Shift' },

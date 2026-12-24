@@ -329,8 +329,11 @@
           </div>
         </div>
 
+<<<<<<< HEAD
         ${window.SMART_VIEWS ? window.SMART_VIEWS.renderStudentAbsentDatesCard(st.id) : ''}
 
+=======
+>>>>>>> origin/main
         <div class="card">
           <div class="card-header">
             <div>

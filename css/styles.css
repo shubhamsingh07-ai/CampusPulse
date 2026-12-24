@@ -541,6 +541,7 @@ a:hover { text-decoration: underline; }
   .verify-grid { grid-template-columns: 1fr; }
 }
 
+<<<<<<< HEAD
 /* ==========================================================================
    Smart Attendance Upload, OCR Verification & Daily Absent Report Styles
    ========================================================================== */
@@ -729,6 +730,8 @@ a:hover { text-decoration: underline; }
   .smart-steps { grid-template-columns: 1fr; }
 }
 
+=======
+>>>>>>> origin/main
 .role-entry-body { flex: 1; min-width: 0; }
 .role-entry-title {
   font-family: var(--font-display);
@@ -1928,3 +1931,41 @@ table.data-table tbody tr:hover { background: var(--bg-hover); }
   .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
   .kpi-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
 }
+<<<<<<< HEAD
+=======
+
+
+/* Developer credit and copyright footer */
+.site-credit-footer {
+  width: 100%;
+  padding: 18px 24px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  border-top: 1px solid var(--border);
+  background: var(--surface, var(--bg));
+}
+.site-credit-footer strong {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 12px;
+}
+.site-credit-note {
+  max-width: 760px;
+  margin: 2px auto 0;
+  opacity: .8;
+}
+.portal-credit-footer {
+  margin-top: auto;
+}
+@media (max-width: 600px) {
+  .site-credit-footer {
+    padding: 14px 16px;
+    font-size: 10px;
+  }
+  .site-credit-footer strong {
+    font-size: 11px;
+  }
+}
+>>>>>>> origin/main

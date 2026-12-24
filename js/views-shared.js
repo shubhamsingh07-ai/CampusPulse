@@ -83,7 +83,10 @@
         <div style="text-align:right;" class="text-xs text-muted">
           <div><strong>Generated:</strong> ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
           <div><strong>Min. Required Presenty:</strong> ${meta.threshold}%</div>
+<<<<<<< HEAD
           <div>Developed by <strong>Shubham Narendrabahadur Singh</strong></div>
+=======
+>>>>>>> origin/main
           <div class="no-print mt-1">
             <button class="btn btn-sm" data-action="print-report">${icon('printer', 'icon-sm')} Print Report</button>
           </div>
