@@ -1,4 +1,4 @@
-@"
+
 node_modules/
 .env
 .env.*
@@ -7,6 +7,7 @@ node_modules/
 data/campuspulse.db
 data/campuspulse.db-shm
 data/campuspulse.db-wal
+
 data/uploads/*
 !data/uploads/.gitkeep
 
@@ -14,4 +15,3 @@ __pycache__/
 *.py[cod]
 
 .vscode/
-"@ | Set-Content .gitignore
